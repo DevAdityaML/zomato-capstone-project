@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+chroma_store/
+logs/
+*.log
+.env
+.DS_Store
