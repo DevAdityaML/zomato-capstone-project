@@ -215,7 +215,7 @@ SHAP TreeExplainer on the XGBoost model (the chosen model), computed on the 2,39
 
 **Global importance: five features with the highest mean |SHAP|:**
 
-| rank | feature | mean |SHAP| |
+| rank | feature | mean \|SHAP\| |
 |---|---|---|
 | 1 | num__rider_load | 0.5112 |
 | 2 | num__distance_km | 0.4859 |

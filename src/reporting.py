@@ -2,7 +2,14 @@
 import pandas as pd
 
 
+def _cell(text):
+    """A '|' inside a cell would split the Markdown column, so escape it."""
+    return str(text).replace("|", "\\|")
+
+
 def _fmt(v, decimals):
+    if isinstance(v, float) and v != v:   # NaN -> empty cell
+        return ""
     if isinstance(v, float):
         return f"{v:,.{decimals}f}"
     if isinstance(v, int) and not isinstance(v, bool):
@@ -14,14 +21,14 @@ def md_table(df, decimals=4, index=False):
     """Return a DataFrame as a Markdown table string."""
     if index:
         df = df.reset_index()
-    cols = [str(c) for c in df.columns]
+    cols = [_cell(c) for c in df.columns]
     lines = ["| " + " | ".join(cols) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
     for row in df.itertuples(index=False):
         vals = []
         for v in row:
             if hasattr(v, "item"):  # numpy scalar -> python scalar
                 v = v.item()
-            vals.append(_fmt(v, decimals))
+            vals.append(_cell(_fmt(v, decimals)))
         lines.append("| " + " | ".join(vals) + " |")
     return "\n".join(lines)
 
