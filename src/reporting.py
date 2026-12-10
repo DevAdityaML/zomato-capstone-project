@@ -1,4 +1,7 @@
 """Small helpers to write Markdown tables without extra dependencies (no tabulate needed)."""
+import os
+import re
+
 import pandas as pd
 
 
@@ -51,3 +54,28 @@ class Report:
     def save(self, path):
         with open(path, "w", encoding="utf-8") as f:
             f.write("\n".join(self.parts))
+
+    def body(self):
+        """Everything except the title line, for use as one section of a larger report."""
+        return "\n".join(self.parts[1:])
+
+
+def write_section(path, key, markdown, title, order):
+    """Insert or replace one named section of a Markdown report built by several scripts.
+
+    Sections are kept between <!-- section:key --> and <!-- end:key --> markers and written in `order`,
+    so each script can update its own part of the report without touching the others.
+    """
+    sections = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            old = f.read()
+        for k, body in re.findall(r"<!-- section:(\w+) -->\n(.*?)<!-- end:\1 -->", old, flags=re.S):
+            sections[k] = body
+    sections[key] = markdown.rstrip() + "\n"
+    parts = [f"# {title}\n"]
+    for k in order:
+        if k in sections:
+            parts.append(f"<!-- section:{k} -->\n{sections[k]}<!-- end:{k} -->\n")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(parts))
