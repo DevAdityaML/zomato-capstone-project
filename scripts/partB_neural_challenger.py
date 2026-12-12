@@ -134,6 +134,9 @@ for epoch in range(1, MAX_EPOCHS + 1):
         break
 stopped_epoch = history[-1]["epoch"]
 early_stopped = bad_epochs >= PATIENCE
+os.makedirs("reports", exist_ok=True)
+pd.DataFrame(history).to_csv("reports/neural_epochs.csv", index=False)   # per-epoch log as a CSV file
+print(f"Epoch log saved to reports/neural_epochs.csv ({len(history)} epochs)")
 
 # Reload the best weights into a freshly constructed model and check the logits match.
 best_model = CancelMLP(n_in)
