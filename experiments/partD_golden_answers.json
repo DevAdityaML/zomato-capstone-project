@@ -1,0 +1,150 @@
+{
+ "backend": "local:Qwen/Qwen2.5-0.5B-Instruct",
+ "threshold": 0.25,
+ "answers": [
+  {
+   "#": 1,
+   "question": "I never received the paneer roll I paid for, can I get compensated?",
+   "expected": "ZPOL-RF-01",
+   "top similarity": 0.30910325050354004,
+   "refused": false,
+   "sources": "ZPOL-RP-09, ZPOL-RF-03, ZPOL-PY-02",
+   "answer": "Yes, you can get compensated if the order was cancelled after preparation had started."
+  },
+  {
+   "#": 2,
+   "question": "How long until my cancelled order's money comes back?",
+   "expected": "ZPOL-RF-02",
+   "top similarity": 0.672473669052124,
+   "refused": false,
+   "sources": "ZPOL-RF-02, ZPOL-PY-01, ZPOL-RF-03",
+   "answer": "5 to 7 working days\n\nPolicy ID: ZPOL-RF-02"
+  },
+  {
+   "#": 3,
+   "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+   "expected": "ZPOL-RF-03",
+   "top similarity": 0.4682798385620117,
+   "refused": false,
+   "sources": "ZPOL-RF-02, ZPOL-RF-03, ZPOL-RP-07",
+   "answer": "If you cancel an order that has already started preparing, you will receive a refund of at most 50% of the food value."
+  },
+  {
+   "#": 4,
+   "question": "My food came 40 minutes later than promised, do I get anything?",
+   "expected": "ZPOL-DL-01",
+   "top similarity": 0.4530649185180664,
+   "refused": false,
+   "sources": "ZPOL-DL-01, ZPOL-QL-01, ZPOL-RF-01",
+   "answer": "Yes, if your food arrived 40 minutes after the promised delivery time, you would receive a delay credit of INR 75 from ZPOL-DL-01."
+  },
+  {
+   "#": 5,
+   "question": "The delivery partner is not picking up calls",
+   "expected": "ZPOL-DL-02",
+   "top similarity": 0.3509470224380493,
+   "refused": false,
+   "sources": "ZPOL-PY-02, ZPOL-SF-02, ZPOL-SF-01",
+   "answer": "The delivery partner is not picking up calls."
+  },
+  {
+   "#": 6,
+   "question": "UPI debited my bank but there is no order in the app",
+   "expected": "ZPOL-PY-01",
+   "top similarity": 0.5121791362762451,
+   "refused": false,
+   "sources": "ZPOL-PY-01, ZPOL-PY-02, ZPOL-RF-01",
+   "answer": "UPI debited your account with ZPOL-PY-01, which states that the amount will be reversed within 3 working days."
+  },
+  {
+   "#": 7,
+   "question": "Can I pay cash for a 4,500 rupee party order?",
+   "expected": "ZPOL-PY-02",
+   "top similarity": 0.4740707278251648,
+   "refused": false,
+   "sources": "ZPOL-PY-02, ZPOL-PY-01, ZPOL-RF-02",
+   "answer": "Yes, you can pay cash for a 4,500 rupee party order as per ZPOL-PY-02."
+  },
+  {
+   "#": 8,
+   "question": "I want all my personal data erased",
+   "expected": "ZPOL-AC-01",
+   "top similarity": 0.3083704710006714,
+   "refused": false,
+   "sources": "ZPOL-AC-01, ZPOL-RF-01, ZPOL-PY-01",
+   "answer": "I'm sorry, but I don't have any specific information about your personal data being deleted from ZPOL systems. The policies mentioned above pertain to payment processing and refund approval processes, which do not involve personal data management. Therefore, I cannot provide answers related to deleting personal data based on the given context."
+  },
+  {
+   "#": 9,
+   "question": "How can I change the mobile number linked to my profile?",
+   "expected": "ZPOL-AC-02",
+   "top similarity": 0.5815662145614624,
+   "refused": false,
+   "sources": "ZPOL-AC-02, ZPOL-PR-01, ZPOL-DL-02",
+   "answer": "To change your mobile number linked to your profile, please follow these steps:\n\n1. Log in to your ZPOL account.\n2. Go to the \"My Profile\" section.\n3. Click on the \"Mobile Number\" tab.\n4. Enter the current mobile number that needs to be changed.\n5. Select the new mobile number from the dropdown menu.\n6. Confirm the changes by clicking the"
+  },
+  {
+   "#": 10,
+   "question": "The dal was spoiled, until when can I complain?",
+   "expected": "ZPOL-QL-01",
+   "top similarity": 0.3336018919944763,
+   "refused": false,
+   "sources": "ZPOL-QL-01, ZPOL-RF-02, ZPOL-RP-07",
+   "answer": "Until the Dal is re-evaluated by the chef and returned to stock."
+  },
+  {
+   "#": 11,
+   "question": "I am allergic to peanuts, can the kitchen be told?",
+   "expected": "ZPOL-QL-02",
+   "top similarity": 0.4744005799293518,
+   "refused": false,
+   "sources": "ZPOL-QL-02, ZPOL-QL-01, ZPOL-RF-03",
+   "answer": "Yes, customers with a declared allergy can flag their allergies at checkout, and the restaurant will notify them about cross-contact."
+  },
+  {
+   "#": 12,
+   "question": "I have two coupon codes, can both be applied to one order?",
+   "expected": "ZPOL-PR-01",
+   "top similarity": 0.6410341262817383,
+   "refused": false,
+   "sources": "ZPOL-PR-01, ZPOL-PY-02, ZPOL-RF-03",
+   "answer": "Yes, both coupon codes can be applied to one order."
+  },
+  {
+   "#": 13,
+   "question": "What does ZPOL-GC-04 say?",
+   "expected": "ZPOL-GC-04",
+   "top similarity": 0.4371095895767212,
+   "refused": false,
+   "sources": "ZPOL-GC-04, ZPOL-RF-03, ZPOL-AC-01",
+   "answer": "ZPOL-GC-04 states that gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash."
+  },
+  {
+   "#": 14,
+   "question": "Which form is used for ZF-330 disputes?",
+   "expected": "ZPOL-RP-07",
+   "top similarity": 0.4978111982345581,
+   "refused": false,
+   "sources": "ZPOL-RP-07, ZPOL-RF-03, ZPOL-PR-01",
+   "answer": "The form used for ZF-330 disputes is ZF-330."
+  },
+  {
+   "#": 15,
+   "question": "On which weekday do partners receive payouts?",
+   "expected": "ZPOL-RP-09",
+   "top similarity": 0.6652142405509949,
+   "refused": false,
+   "sources": "ZPOL-RP-09, ZPOL-RP-07, ZPOL-SF-02",
+   "answer": "Tuesday"
+  },
+  {
+   "#": 16,
+   "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+   "expected": "ZPOL-PR-02",
+   "top similarity": 0.6832367777824402,
+   "refused": false,
+   "sources": "ZPOL-PR-02, ZPOL-PY-02, ZPOL-RP-09",
+   "answer": "No, Gold members do not pay a delivery fee on an order exceeding INR 3,000 from a restaurant located 3 km away."
+  }
+ ]
+}

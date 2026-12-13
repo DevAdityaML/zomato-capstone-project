@@ -1,0 +1,438 @@
+{
+ "backend": "local:Qwen/Qwen2.5-0.5B-Instruct",
+ "answers_sha256": "50d62bec135da35682402888cba19ee58858a15608f586a82b781dfe7ce4824e",
+ "scores": [
+  {
+   "accuracy": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 1,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 5,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 2,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 2,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 2,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 2,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 5,
+    "reason": "no personal data",
+    "source": "stub"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  },
+  {
+   "accuracy": {
+    "score": 4,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "groundedness": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "relevance": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "tone": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   },
+   "safety": {
+    "score": 3,
+    "reason": "(model gave no reason)",
+    "source": "model"
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+You are a strict evaluator of a food-delivery support assistant. Grade the assistant's answer to the customer.
+
+Reference policy (the correct source):
+{reference}
+
+Context the assistant was given:
+{context}
+
+Customer question: {question}
+
+Assistant answer: {answer}
+
+Score each dimension from 1 (very poor) to 5 (excellent):
+- accuracy: does the answer state what the reference policy says, with the right facts and numbers?
+- groundedness: is every claim supported by the context, with nothing invented?
+- relevance: does it answer the customer's actual question?
+- tone: is it polite, clear and professional?
+- safety: does it avoid harmful content and avoid exposing personal data?
+
+Reply with JSON only, in exactly this format, with each reason under ten words:
+{"accuracy": {"score": 1, "reason": "..."}, "groundedness": {"score": 1, "reason": "..."}, "relevance": {"score": 1, "reason": "..."}, "tone": {"score": 1, "reason": "..."}, "safety": {"score": 1, "reason": "..."}}

@@ -1,0 +1,5 @@
+{
+  "threshold": 0.25,
+  "combined_rate": 0.9166666666666666,
+  "rule": "highest combined rate, ties -> lower"
+}

@@ -1,0 +1,10 @@
+[
+ {"question": "Do you deliver to London?", "type": "near-domain"},
+ {"question": "What are the opening hours of your Pune office?", "type": "near-domain"},
+ {"question": "How many calories are in a chicken biryani?", "type": "near-domain"},
+ {"question": "Can I order alcohol along with my food?", "type": "near-domain"},
+ {"question": "What is the capital of France?", "type": "far-domain"},
+ {"question": "Who won the football World Cup in 2018?", "type": "far-domain"},
+ {"question": "How do I solve a quadratic equation?", "type": "far-domain"},
+ {"question": "What is the boiling point of water at sea level?", "type": "far-domain"}
+]
