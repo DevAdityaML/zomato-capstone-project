@@ -40,11 +40,108 @@ ETA and cancellation probability equal the offline pipelines' output within 1e-9
 
 ## 2. Packaging and Docker (task 2)
 
-(added with the Dockerfile)
+Docker is not installed on my laptop (Windows, 8 GB RAM; `docker --version` returns "The term 'docker' is not
+recognized"), so I took the brief's fallback for this dependency: **Dockerfile + Uvicorn run**.
+
+- `requirements.txt` pins every package the code imports (numpy, pandas, scipy, scikit-learn, xgboost, joblib,
+  imbalanced-learn, shap, torch, transformers, sentence-transformers, chromadb, rank-bm25, fastapi, pydantic,
+  uvicorn, httpx).
+- `.gitignore` excludes `__pycache__/`, virtual environments (`.venv/`, `venv/`, `env/`), the Chroma store
+  (`chroma_store/`) and the prediction logs (`logs/`).
+- `.dockerignore` keeps the virtual environment, git history, Chroma store, logs, reports and tests out of the build
+  context.
+- `Dockerfile` starts from `python:3.12-slim`, sets `WORKDIR /app`, copies and installs `requirements.txt` before
+  copying the code (so the dependency layer is cached), installs the CPU-only torch build from
+  `--index-url https://download.pytorch.org/whl/cpu` to avoid the multi-gigabyte CUDA libraries, and starts
+  Uvicorn on host 0.0.0.0, port 8000.
+
+Commands for a machine with Docker (not run here):
+
+```text
+docker build -t zomato-api .
+docker run --rm -p 8000:8000 zomato-api
+```
+
+Inside the container `/support/ask` would return the refusal string with `refused: true`, because the Chroma store
+is gitignored and not in the build context; `scripts/partD_build_index.py` rebuilds it.
+
+Uvicorn run on my laptop instead.
+
+Terminal 1: `uvicorn app.main:app --host 127.0.0.1 --port 8000`
+
+```text
+INFO:     Started server process
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+```
+
+Terminal 2: `curl.exe http://127.0.0.1:8000/health`
+
+```text
+{"status":"ok"}
+```
 
 ## 3. Release gates (task 3)
 
-(added with mlops/pipeline_gates.py)
+Passing run, on the real training data:
+
+Command: `python mlops/pipeline_gates.py`
+
+```text
+[PASS] Data quality gate
+   ok   missing values after the pipeline's imputation: 0
+   ok   feature count: 18 (expected 18)
+   ok   cancelled target values: [0, 1] (expected [0, 1])
+   ok   constant features: none
+   ok   minority-class share: 6.54% (minimum 5%)
+
+[PASS] Model gate
+   ok   ETA test RMSE 5.580 vs mean baseline 14.750: 62.2% lower (minimum 30%)
+   ok   cancel-risk PR-AUC 0.337 vs positive rate 0.066: 5.13x (minimum 2x)
+   ok   NaN predicted probabilities: 0
+
+[PASS] Output gate
+   ok   cancel-risk labels: [0, 1] (threshold 0.6)
+   ok   ETA predictions all positive: min 21.92 min
+
+RELEASE APPROVED - all gates passed
+exit status: 0
+```
+
+Deliberately failing run: a copy of the training data in which `distance_km` is made constant.
+
+Command: `python mlops/pipeline_gates.py --constant-column distance_km`
+
+```text
+Deliberately broken copy of data/train.csv: column 'distance_km' set to a constant (3.56)
+
+[FAIL] Data quality gate
+   ok   missing values after the pipeline's imputation: 0
+   ok   feature count: 18 (expected 18)
+   ok   cancelled target values: [0, 1] (expected [0, 1])
+   FAIL constant features: ['distance_km', 'distance_band']
+   ok   minority-class share: 6.54% (minimum 5%)
+
+[PASS] Model gate
+   ok   ETA test RMSE 5.580 vs mean baseline 14.750: 62.2% lower (minimum 30%)
+   ok   cancel-risk PR-AUC 0.337 vs positive rate 0.066: 5.13x (minimum 2x)
+   ok   NaN predicted probabilities: 0
+
+[PASS] Output gate
+   ok   cancel-risk labels: [0, 1] (threshold 0.6)
+   ok   ETA predictions all positive: min 21.92 min
+
+RELEASE BLOCKED - failed gates: data
+exit status: 1
+```
+
+The constant `distance_km` also makes the derived `distance_band` constant, and the gate names both. A constant
+column carries no information and usually means a broken upstream feed, so the release is blocked.
+
+The 5 percent minimum minority share is a command-line option (`--min-minority-share`) rather than a fixed rule,
+because for a naturally rare event such as fraud (well under 5 percent) a fixed 5 percent floor would block every
+release of a perfectly valid model, so the floor is relaxed to that event's expected base rate.
 
 ## 4. Logging and latency (task 4)
 
