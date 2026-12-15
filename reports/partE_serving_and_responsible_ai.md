@@ -1,5 +1,14 @@
 # Part E - Serving, MLOps, monitoring and responsible AI
 
+<!-- section:serving -->
+
+## Serving, packaging and release gates (tasks 1-3)
+
+`app/main.py` is a FastAPI service with GET /, /health, /info and POST /predict/eta, /predict/cancel-risk, /support/ask. Pydantic models validate every body (for example items at least 1, weather one of clear, rain, heavy_rain). Both saved pipelines are loaded once at start-up and start with `FunctionTransformer(build_features, kw_args={"freq_counts": ...})`, so serving runs the training feature code with the training-set restaurant counts frozen inside the pipeline, which rules out training-serving skew. `/support/ask` runs the Part D chain: content policy, two-level injection check, retrieval, similarity threshold and output guard.
+
+`tests/api_checks.py` (exit status 0) shows the API's ETA and cancel probability equal the offline pipelines' output within 1e-9 on five complete test rows, a 422 for items = 0 and a refused injection. Packaging: pinned `requirements.txt`, `.gitignore`, `.dockerignore` and a slim `Dockerfile` (CPU-only torch, Uvicorn on 0.0.0.0:8000); Docker was not available on the laptop, so the API was run with Uvicorn and /health answered `{"status": "ok"}`. `mlops/pipeline_gates.py` passed on the real data (exit 0) and blocked a copy with a constant `distance_km` (exit 1). All evidence is in `docs/verification_log.md`.
+<!-- end:serving -->
+
 <!-- section:monitoring -->
 
 ## Structured logging and metrics (task 4)
@@ -61,3 +70,106 @@ The unshifted test set shows no feature with PSI above 0.2, as expected from a r
 
 **Retraining rule:** any model feature with PSI above 0.2 for two consecutive weekly checks, or a monitored business metric (ETA RMSE on delivered orders, cancel-risk precision at the threshold) degrading more than 10 percent from its release value, triggers a retraining on the latest 90 days of data, which must pass `mlops/pipeline_gates.py` before release. A single week between 0.1 and 0.2 only raises a monitoring ticket, so that seasonal blips do not cause needless retraining.
 <!-- end:drift -->
+
+<!-- section:fairness -->
+
+## Responsible AI (task 6)
+
+
+### (i) Fairness of the cancel-risk flag across cities
+
+Test set, XGBClassifier at the saved threshold 0.6. Selection rate = share of orders flagged; true-positive rate = share of cancellations flagged; false-positive rate = share of completed orders flagged; precision = share of flagged orders that were cancelled.
+
+| city | orders | cancellations | flagged | selection rate | true-positive rate | false-positive rate | precision |
+|---|---|---|---|---|---|---|---|
+| Bengaluru | 518 | 33 | 84 | 0.162 | 0.545 | 0.136 | 0.214 |
+| Delhi | 450 | 25 | 64 | 0.142 | 0.600 | 0.115 | 0.234 |
+| Hyderabad | 426 | 29 | 69 | 0.162 | 0.586 | 0.131 | 0.246 |
+| Mumbai | 525 | 29 | 99 | 0.189 | 0.621 | 0.163 | 0.182 |
+| Pune | 473 | 41 | 77 | 0.163 | 0.488 | 0.132 | 0.260 |
+
+| measure | value |
+|---|---|
+| demographic parity difference (max - min selection rate) | 0.046 |
+| equal-opportunity difference (max - min true-positive rate) | 0.133 |
+| selection ratio (lowest / highest selection rate) | 0.754 |
+| selection ratio below 0.80 (flagged)? | yes |
+
+**Interpretation:** the selection rate runs from 14.2% in Delhi to 18.9% in Mumbai (ratio 0.75, below the 0.80 rule of thumb). Each city has only 25 to 41 cancellations in the test set: one cancellation more or less moves a city's true-positive rate by 2% to 4%, so the equal-opportunity difference of 0.13 rests on a handful of orders and cannot, on its own, prove or rule out a biased model. Selection-rate differences also partly reflect real differences in risk (distance, weather, cash on delivery), not only the model. The honest conclusion is to keep measuring on more data before acting.
+
+**Mitigation:** per-city thresholds chosen so that the true-positive rate is equal across cities (equal opportunity). **Trade-off:** the total cost rises slightly, because some cities then use a threshold away from the cost optimum, and using city to set thresholds treats customers differently by location, which must itself be justified and documented.
+<!-- end:fairness -->
+
+<!-- section:privacy -->
+
+### (ii) Privacy: classification of every column of every generated data file
+
+38 columns and keys in the six CSV files and two JSON files (the script asserts that the table lists exactly the columns in each file): 19 non-identifying, 15 quasi-identifier, 4 direct identifier.
+
+| file | column / key | class | reason |
+|---|---|---|---|
+| orders.csv | order_id | quasi-identifier | record key; links an order to a customer through customer_id |
+| orders.csv | customer_id | direct identifier | points to one person |
+| orders.csv | restaurant_id | quasi-identifier | with time and distance it narrows down where a person ordered |
+| orders.csv | order_ts | quasi-identifier | exact time of a person's activity |
+| orders.csv | city | quasi-identifier | location |
+| orders.csv | items | non-identifying | order size |
+| orders.csv | order_value_inr | quasi-identifier | spending, identifying in combination |
+| orders.csv | distance_km | quasi-identifier | with the restaurant it approximates a home location |
+| orders.csv | prep_time_min | non-identifying | kitchen operations |
+| orders.csv | rider_load | non-identifying | fleet operations |
+| orders.csv | weather | non-identifying | environment |
+| orders.csv | payment_mode | quasi-identifier | payment behaviour |
+| orders.csv | promo_used | non-identifying | flag |
+| orders.csv | delivery_time_min | non-identifying | outcome |
+| orders.csv | cancelled | non-identifying | outcome |
+| orders.csv | refund_issued | non-identifying | outcome |
+| customers.csv | customer_id | direct identifier | points to one person |
+| customers.csv | city | quasi-identifier | location |
+| customers.csv | monthly_orders | quasi-identifier | behavioural profile |
+| customers.csv | avg_order_value_inr | quasi-identifier | spending profile |
+| customers.csv | promo_share | quasi-identifier | behavioural profile |
+| customers.csv | late_night_share | quasi-identifier | behavioural profile, sensitive habits |
+| restaurants.csv | restaurant_id | non-identifying | a business, not a person |
+| restaurants.csv | cuisine | non-identifying | business attribute |
+| restaurants.csv | rating | non-identifying | business attribute |
+| restaurants.csv | avg_prep_min | non-identifying | business attribute |
+| restaurants.csv | price_tier | non-identifying | business attribute |
+| interactions.csv | user_id | direct identifier | points to one person |
+| interactions.csv | restaurant_id | quasi-identifier | a person's preferences in combination |
+| interactions.csv | rating | non-identifying | score |
+| tickets.csv | ticket_id | quasi-identifier | record key |
+| tickets.csv | text | direct identifier | free text can contain names, phone numbers, e-mail addresses |
+| tickets.csv | category | non-identifying | label |
+| anomaly_truth.csv | order_id | quasi-identifier | record key linking to an order |
+| help_center.json | doc_id | non-identifying | policy key |
+| help_center.json | text | non-identifying | public policy text |
+| golden_set.json | question | non-identifying | synthetic evaluation question |
+| golden_set.json | expected_doc_id | non-identifying | policy key |
+
+**Pseudonymisation** replaces an identifier with a token (for example a keyed hash) so the data can no longer be linked to a person without extra information that is kept separately. **Anonymisation** removes or generalises identifying information irreversibly, so that no one, holding any extra information, can re-identify a person.
+
+**Decision for the prediction logs: store identifiers not at all.** Monitoring needs only the timestamp, model version, endpoint, prediction, confidence and latency - none of which needs to know who the customer is. Pseudonymised IDs would still be personal data (the key re-links them), would need key management and retention rules, and combined with timestamps could re-identify people. If a support case ever needs a link to an order, a separate access-controlled request-ID table with a short retention period is safer than putting IDs in every log line.
+<!-- end:privacy -->
+
+<!-- section:documentation -->
+
+### (iii) Documentation
+
+`docs/model_card_eta.md` and `docs/model_card_cancel_risk.md` (intended use, training data, metrics overall and by city, weather and payment mode, limitations, ethical considerations; their metric tables are written by this script) and `docs/decisions.md` (decision records with context, decision and consequence, plus a risk register). Headline numbers: ETA test RMSE 5.580 min vs baseline 14.750; cancel-risk PR-AUC 0.337 vs no-skill 0.066.
+<!-- end:documentation -->
+
+<!-- section:oversight -->
+
+### (iv) Human oversight: cancel-risk bands
+
+The band edges come from the Part B Stage 2 cost sweep (out-of-fold training probabilities, the same 5 stratified folds, thresholds 0.05 to 0.95). The medium band starts at the saved cost-optimal threshold **0.6** (INR 120 per missed cancellation against INR 15 per unnecessary message). The high band starts where the same sweep is optimal when an intervention costs INR 60, the assumed cost of a support agent's call: **0.85**. Counts are for the test set, scaled to 1,000 orders.
+
+| band | rule | action | orders per 1,000 | cancel rate in band | cancellations per 1,000 | action cost per 1,000 orders (INR) |
+|---|---|---|---|---|---|---|
+| low | p < 0.6 | no action | 835.70 | 0.03 | 28.85 | 0.00 |
+| medium | 0.6 <= p < 0.85 | proactive confirmation message | 135.87 | 0.17 | 22.58 | 2,038.04 |
+| high | p >= 0.85 | human support call | 28.43 | 0.50 | 14.21 | 1,705.69 |
+
+**Cost implication:** about INR 3,744 of messages and calls per 1,000 orders, while the cancellations left in the no-action band cost about INR 3,462 per 1,000 orders if missed. Calls go only to the band where they pay for themselves, and the model never acts alone: every high-band order reaches a person, who can also override the score.
+<!-- end:oversight -->
