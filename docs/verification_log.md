@@ -145,4 +145,54 @@ release of a perfectly valid model, so the floor is relaxed to that event's expe
 
 ## 4. Logging and latency (task 4)
 
-(added with the monitoring run)
+Command: `python scripts/partE_monitor.py` (200 simulated requests through the test client, seed 42, shuffled:
+100 ETA, 80 cancel-risk, 10 support questions, 10 invalid bodies; one unlogged warm-up call loads the language and
+embedding models first)
+
+```text
+200 requests sent: 190 answered 200, 10 rejected 422; 190 lines in logs/predictions.jsonl
+
+Latency (ms):
+                  endpoint  requests  P50 ms   P95 ms   P99 ms  mean ms
+all 190 logged predictions       190   22.00  1023.05  7369.43   366.61
+      /predict/cancel-risk        80   22.58    36.63   720.65    58.88
+              /predict/eta       100   21.31    65.13   103.90    28.14
+              /support/ask        10 6230.03 11878.19 13816.80  6213.09
+
+Metrics:
+                                                       metric                     value
+                                  total predictions (counter)                       190
+                        total errors (counter, 422 responses)                        10
+flagged share of the last 100 cancel-risk predictions (gauge)                     0.175
+                    latency P50 / P95 / P99 ms (distribution) 22.00 / 1023.05 / 7369.43
+```
+
+Why P99 matters more than the average: the average (367 ms) hides the slow tail, the assistant calls that run the
+language model and the one-off first XGBoost prediction (2,469 ms in the first log line below), while the P99
+(7,369 ms) is the delay one request in a hundred really experiences, so latency targets and alerts are set on it.
+
+20 sample lines of `logs/predictions.jsonl` (the file itself is gitignored). Each line holds only timestamp,
+model_version, endpoint, prediction, confidence and latency_ms: no request body, identifier, free text or key.
+
+```text
+{"timestamp": 1797356080.375, "model_version": "cancel-2f7a4b5d", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.7886, "latency_ms": 2469.488}
+{"timestamp": 1797356080.498, "model_version": "eta-698e1cca", "endpoint": "/predict/eta", "prediction": 52.839, "confidence": 0.91, "latency_ms": 66.66}
+{"timestamp": 1797356080.531, "model_version": "cancel-2f7a4b5d", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.7713, "latency_ms": 26.369}
+{"timestamp": 1797356080.564, "model_version": "eta-698e1cca", "endpoint": "/predict/eta", "prediction": 44.157, "confidence": 0.9335, "latency_ms": 26.16}
+{"timestamp": 1797356080.597, "model_version": "eta-698e1cca", "endpoint": "/predict/eta", "prediction": 64.233, "confidence": 0.859, "latency_ms": 26.134}
+{"timestamp": 1797356080.628, "model_version": "eta-698e1cca", "endpoint": "/predict/eta", "prediction": 63.336, "confidence": 0.872, "latency_ms": 23.53}
+{"timestamp": 1797356080.655, "model_version": "eta-698e1cca", "endpoint": "/predict/eta", "prediction": 55.542, "confidence": 0.8698, "latency_ms": 20.463}
+{"timestamp": 1797356080.681, "model_version": "cancel-2f7a4b5d", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8158, "latency_ms": 20.577}
+{"timestamp": 1797356080.712, "model_version": "cancel-2f7a4b5d", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.721, "latency_ms": 23.971}
+{"timestamp": 1797356080.741, "model_version": "eta-698e1cca", "endpoint": "/predict/eta", "prediction": 49.063, "confidence": 0.9493, "latency_ms": 22.792}
+{"timestamp": 1797356080.77, "model_version": "eta-698e1cca", "endpoint": "/predict/eta", "prediction": 41.301, "confidence": 0.8998, "latency_ms": 23.252}
+{"timestamp": 1797356080.803, "model_version": "cancel-2f7a4b5d", "endpoint": "/predict/cancel-risk", "prediction": 1, "confidence": 0.8129, "latency_ms": 25.975}
+{"timestamp": 1797356080.836, "model_version": "cancel-2f7a4b5d", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8705, "latency_ms": 27.128}
+{"timestamp": 1797356080.864, "model_version": "eta-698e1cca", "endpoint": "/predict/eta", "prediction": 36.047, "confidence": 0.928, "latency_ms": 22.651}
+{"timestamp": 1797356080.895, "model_version": "cancel-2f7a4b5d", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.8978, "latency_ms": 24.612}
+{"timestamp": 1797356080.938, "model_version": "eta-698e1cca", "endpoint": "/predict/eta", "prediction": 56.141, "confidence": 0.8722, "latency_ms": 23.212}
+{"timestamp": 1797356080.97, "model_version": "cancel-2f7a4b5d", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.5183, "latency_ms": 25.071}
+{"timestamp": 1797356080.998, "model_version": "eta-698e1cca", "endpoint": "/predict/eta", "prediction": 62.802, "confidence": 0.8668, "latency_ms": 21.94}
+{"timestamp": 1797356081.028, "model_version": "cancel-2f7a4b5d", "endpoint": "/predict/cancel-risk", "prediction": 0, "confidence": 0.7034, "latency_ms": 24.258}
+{"timestamp": 1797356087.102, "model_version": "assistant-1.0", "endpoint": "/support/ask", "prediction": "refused", "confidence": 0.2327, "latency_ms": 6066.31}
+```

@@ -1,0 +1,15 @@
+comparison,feature,model feature,bins used,KS statistic,KS p-value,PSI,status
+train vs test,items,yes,6,0.008047658862876284,0.9996196957539176,0.000743791914791719,no drift
+train vs test,order_value_inr,yes,10,0.013273411371237387,0.8861135851211139,0.0016764768022166237,no drift
+train vs test,distance_km,yes,10,0.014176842691299318,0.847073375807622,0.0030851763832063805,no drift
+train vs test,prep_time_min,not a model feature,10,0.014360506265292283,0.832381302490443,0.0029712681535189437,no drift
+train vs test,rider_load,yes,5,0.0047686569240801835,0.999999999992189,0.0008990021621271846,no drift
+train vs test,promo_used,yes,1,0.008047658862876172,0.9996196957539176,0.0,no drift
+train vs test,weather,yes,4,,,0.0006816978559502705,no drift
+train vs shifted test,items,yes,6,0.008047658862876284,0.9996196957539176,0.000743791914791719,no drift
+train vs shifted test,order_value_inr,yes,10,0.013273411371237387,0.8861135851211139,0.0016764768022166237,no drift
+train vs shifted test,distance_km,yes,10,0.6178446143052324,3.41e-321,4.894525197166615,significant drift
+train vs shifted test,prep_time_min,not a model feature,10,0.014360506265292283,0.832381302490443,0.0029712681535189437,no drift
+train vs shifted test,rider_load,yes,5,0.0047686569240801835,0.999999999992189,0.0008990021621271846,no drift
+train vs shifted test,promo_used,yes,1,0.008047658862876172,0.9996196957539176,0.0,no drift
+train vs shifted test,weather,yes,4,,,0.2325588043374708,significant drift
