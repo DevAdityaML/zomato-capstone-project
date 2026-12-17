@@ -63,7 +63,7 @@ right-hand column is the key line the command prints (values from my Windows lap
 |---|---|---|
 | 1 | `python data/generate_data.py` | `orders.csv rows: 12400 \| unique order_id: 12000 \| duplicates: 400` (plus two more self-report lines) |
 | 2 | `PYTHONPATH=. python scripts/partA_clean_and_audit.py` | `Cleaned row count: 11,960 \| train 9,568 \| test 2,392 \| report written to reports/partA_data_audit.md` |
-| 3 | `PYTHONPATH=. python scripts/partB_eta_model.py` | `FINAL Lasso test RMSE 5.580 vs baseline 14.750 (62.2% reduction; target 30%: MET)` |
+| 3 | `PYTHONPATH=. python scripts/partB_eta_model.py` | `FINAL lasso test RMSE 5.580 vs baseline 14.750 (62.2% reduction; target 30%: MET)` |
 | 4 | `PYTHONPATH=. python scripts/partB_cancel_risk.py` | `Cost-optimal threshold 0.60 (...). Test cost: about 5374 at 0.60 vs about 5525 at 0.50` |
 | 5 | `PYTHONPATH=. python scripts/partB_neural_challenger.py` | `Epoch log saved to reports/neural_epochs.csv (17 epochs)` - early stop; the MLP does not beat Stage 2 |
 | 6 | `PYTHONPATH=. python scripts/partC_customer_intelligence.py` | `Segmentation: ... chosen K=3`, then the anomaly table and `Report written to reports/partC_customer_intelligence.md` |
