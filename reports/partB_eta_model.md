@@ -2,7 +2,7 @@
 
 All numbers are produced by `scripts/partB_eta_model.py`. Model choices use 5-fold cross-validation on the training set (shuffle, seed 42) or the fixed ETA validation split (80/20 of the training set, seed 42). The test set is used only for reporting figures and, once, for the FINAL row of the experiment log.
 
-Training rows: 9,568; test rows: 2,392; ETA validation split: 7,654 fit / 1,914 validation. data_version (SHA-256 of data/train.csv): `6562cc15e32b27fb224cf0a0f5969257d14c6c5bbd044721afbdfeaa6167a411`.
+Training rows: 9,568; test rows: 2,392; ETA validation split: 7,654 fit / 1,914 validation. data_version (SHA-256 of data/train.csv with LF line endings, as stored in git): `00e17bb4d25310fac693d2bebc54a64cba72cacb88742595b17b18d3ea43919d`.
 
 
 ## 1. Problem framing (task 1)

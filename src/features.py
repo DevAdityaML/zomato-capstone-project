@@ -101,10 +101,13 @@ def eta_validation_split(train):
     return train_test_split(train, test_size=0.2, random_state=SEED)
 
 
-def file_sha256(path):
-    """SHA-256 hash of a file (used for data_version and model artefact hashes)."""
-    h = hashlib.sha256()
+def file_sha256(path, text=False):
+    """SHA-256 hash of a file (used for data_version and model artefact hashes).
+
+    text=True (for CSV data) hashes the content with LF line endings: Windows writes CSV files with CRLF and git
+    stores them with LF, so without this the same data would get a different hash on Windows and on a clone."""
     with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    return h.hexdigest()
+        content = f.read()
+    if text:
+        content = content.replace(b"\r\n", b"\n")
+    return hashlib.sha256(content).hexdigest()

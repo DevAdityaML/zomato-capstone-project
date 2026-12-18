@@ -36,7 +36,7 @@ for d in ["reports", "experiments", "models"]:
 train = pd.read_csv("data/train.csv")
 test = pd.read_csv("data/test.csv")
 y_train, y_test = train[TARGET_ETA], test[TARGET_ETA]
-DATA_VERSION = file_sha256("data/train.csv")
+DATA_VERSION = file_sha256("data/train.csv", text=True)   # LF line endings, as stored in git
 FREQ = restaurant_freq_counts(train)                 # computed once, on the training set only
 CV = KFold(n_splits=5, shuffle=True, random_state=SEED)
 tr80, val20 = eta_validation_split(train)            # the ONE ETA validation split
@@ -47,7 +47,7 @@ rep.p("All numbers are produced by `scripts/partB_eta_model.py`. Model choices u
       "training set (shuffle, seed 42) or the fixed ETA validation split (80/20 of the training set, seed 42). "
       "The test set is used only for reporting figures and, once, for the FINAL row of the experiment log.")
 rep.p(f"Training rows: {len(train):,}; test rows: {len(test):,}; ETA validation split: {len(tr80):,} fit / "
-      f"{len(val20):,} validation. data_version (SHA-256 of data/train.csv): `{DATA_VERSION}`.")
+      f"{len(val20):,} validation. data_version (SHA-256 of data/train.csv with LF line endings, as stored in git): `{DATA_VERSION}`.")
 
 runs = []  # experiment-log rows
 
