@@ -22,8 +22,8 @@ Two templates, `prompts/triage_zero_shot.txt` and `prompts/triage_few_shot.txt`.
 
 | prompt | accuracy | invalid-output rate | correct | invalid outputs | seconds |
 |---|---|---|---|---|---|
-| zero-shot | 0.6800 | 0.0000 | 68 | 0 | 495.8000 |
-| few-shot | 0.8100 | 0.0000 | 81 | 0 | 631.5000 |
+| zero-shot | 0.6800 | 0.0000 | 68 | 0 | 265.9000 |
+| few-shot | 0.8100 | 0.0000 | 81 | 0 | 334.9000 |
 
 **zero-shot: per-class precision and recall** (INVALID outputs count as wrong for recall):
 
@@ -36,16 +36,16 @@ Two templates, `prompts/triage_zero_shot.txt` and `prompts/triage_few_shot.txt`.
 | food_quality | 15 | 3 | 1.0000 | 0.2000 |
 | account | 13 | 6 | 1.0000 | 0.4615 |
 
-**zero-shot: confusion matrix** (rows actual, columns predicted; the INVALID column counts outputs that could not be parsed into one of the six labels):
+**zero-shot: 6 by 6 confusion matrix** (rows actual, columns predicted) over the 100 outputs that parsed into one of the six labels; the 0 invalid outputs are not in the matrix and are counted as errors in the metrics above:
 
-| actual \ predicted | delivery_delay | refund | wrong_item | payment_failure | food_quality | account | INVALID |
-|---|---|---|---|---|---|---|---|
-| delivery_delay | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
-| refund | 0 | 0 | 0 | 13 | 0 | 0 | 0 |
-| wrong_item | 0 | 0 | 18 | 0 | 0 | 0 | 0 |
-| payment_failure | 0 | 0 | 0 | 23 | 0 | 0 | 0 |
-| food_quality | 0 | 0 | 12 | 0 | 3 | 0 | 0 |
-| account | 0 | 0 | 0 | 7 | 0 | 6 | 0 |
+| actual \ predicted | delivery_delay | refund | wrong_item | payment_failure | food_quality | account |
+|---|---|---|---|---|---|---|
+| delivery_delay | 18 | 0 | 0 | 0 | 0 | 0 |
+| refund | 0 | 0 | 0 | 13 | 0 | 0 |
+| wrong_item | 0 | 0 | 18 | 0 | 0 | 0 |
+| payment_failure | 0 | 0 | 0 | 23 | 0 | 0 |
+| food_quality | 0 | 0 | 12 | 0 | 3 | 0 |
+| account | 0 | 0 | 0 | 7 | 0 | 6 |
 
 **few-shot: per-class precision and recall** (INVALID outputs count as wrong for recall):
 
@@ -58,16 +58,16 @@ Two templates, `prompts/triage_zero_shot.txt` and `prompts/triage_few_shot.txt`.
 | food_quality | 15 | 3 | 1.0000 | 0.2000 |
 | account | 13 | 6 | 1.0000 | 0.4615 |
 
-**few-shot: confusion matrix** (rows actual, columns predicted; the INVALID column counts outputs that could not be parsed into one of the six labels):
+**few-shot: 6 by 6 confusion matrix** (rows actual, columns predicted) over the 100 outputs that parsed into one of the six labels; the 0 invalid outputs are not in the matrix and are counted as errors in the metrics above:
 
-| actual \ predicted | delivery_delay | refund | wrong_item | payment_failure | food_quality | account | INVALID |
-|---|---|---|---|---|---|---|---|
-| delivery_delay | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
-| refund | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
-| wrong_item | 0 | 0 | 18 | 0 | 0 | 0 | 0 |
-| payment_failure | 0 | 0 | 0 | 23 | 0 | 0 | 0 |
-| food_quality | 0 | 0 | 12 | 0 | 3 | 0 | 0 |
-| account | 0 | 0 | 0 | 7 | 0 | 6 | 0 |
+| actual \ predicted | delivery_delay | refund | wrong_item | payment_failure | food_quality | account |
+|---|---|---|---|---|---|---|
+| delivery_delay | 18 | 0 | 0 | 0 | 0 | 0 |
+| refund | 0 | 13 | 0 | 0 | 0 | 0 |
+| wrong_item | 0 | 0 | 18 | 0 | 0 | 0 |
+| payment_failure | 0 | 0 | 0 | 23 | 0 | 0 |
+| food_quality | 0 | 0 | 12 | 0 | 3 | 0 |
+| account | 0 | 0 | 0 | 7 | 0 | 6 |
 
 **What the few-shot examples changed.** Accuracy moved from 0.68 to 0.81 and invalid outputs from 0 to 0. The examples changed 17 of 100 predictions: 15 became correct and 2 became wrong. Showing the exact JSON answer six times anchors the small model to the output format, and the examples mark the boundaries the label list alone leaves vague - for instance money deducted for a failed order is payment_failure, not refund. The weakest zero-shot class was refund (recall 0.00).
 <!-- end:triage -->

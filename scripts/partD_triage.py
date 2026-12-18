@@ -65,10 +65,12 @@ for name, path in PROMPTS.items():
         pc.append({"category": lbl, "support": act_n, "predicted": pred_n,
                    "precision": tp / pred_n if pred_n else 0.0, "recall": tp / act_n})
     per_class[name] = pd.DataFrame(pc)
-    cm = pd.crosstab(pd.Categorical(res["actual"], LABELS), pd.Categorical(res["predicted"], LABELS + ["INVALID"]),
+    valid = res[res["predicted"] != "INVALID"]                  # the 6 x 6 matrix holds the parsed outputs only
+    cm = pd.crosstab(pd.Categorical(valid["actual"], LABELS), pd.Categorical(valid["predicted"], LABELS),
                      dropna=False)
+    assert cm.shape == (6, 6) and int(cm.to_numpy().sum()) == len(valid)
     cm.index.name = "actual \\ predicted"
-    confusions[name] = cm
+    confusions[name] = (cm, len(valid), len(res) - len(valid))
     print(f"{name:<9} accuracy {acc:.2f}  invalid {invalid:.2f}  ({time.time() - t1:.0f} s)")
 
 # ---------------------------------------------------------------- report sections
@@ -98,9 +100,11 @@ tri.table(pd.DataFrame(metrics))
 for name in PROMPTS:
     tri.p(f"**{name}: per-class precision and recall** (INVALID outputs count as wrong for recall):")
     tri.table(per_class[name])
-    tri.p(f"**{name}: confusion matrix** (rows actual, columns predicted; the INVALID column counts outputs that "
-          f"could not be parsed into one of the six labels):")
-    tri.table(confusions[name], index=True, decimals=0)
+    cm, n_valid, n_invalid = confusions[name]
+    tri.p(f"**{name}: 6 by 6 confusion matrix** (rows actual, columns predicted) over the {n_valid} outputs that "
+          f"parsed into one of the six labels; the {n_invalid} invalid outputs are not in the matrix and are counted "
+          f"as errors in the metrics above:")
+    tri.table(cm, index=True, decimals=0)
 
 zs, fs = metrics
 changed = results["zero-shot"]["predicted"] != results["few-shot"]["predicted"]
